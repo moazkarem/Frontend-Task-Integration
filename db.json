@@ -1,35 +1,506 @@
 {
   "languages": [
-    { "id": "en", "name": "English", "code": "en" },
-    { "id": "ar", "name": "Arabic", "code": "ar" },
-    { "id": "fr", "name": "French", "code": "fr" },
-    { "id": "es", "name": "Spanish", "code": "es" },
-    { "id": "de", "name": "German", "code": "de" },
-    { "id": "it", "name": "Italian", "code": "it" },
-    { "id": "pt", "name": "Portuguese", "code": "pt" },
-    { "id": "zh", "name": "Chinese", "code": "zh" },
-    { "id": "ja", "name": "Japanese", "code": "ja" },
-    { "id": "ko", "name": "Korean", "code": "ko" }
+    {
+      "id": "en",
+      "name": "English",
+      "code": "en"
+    },
+    {
+      "id": "ar",
+      "name": "Arabic",
+      "code": "ar"
+    },
+    {
+      "id": "fr",
+      "name": "French",
+      "code": "fr"
+    },
+    {
+      "id": "es",
+      "name": "Spanish",
+      "code": "es"
+    },
+    {
+      "id": "de",
+      "name": "German",
+      "code": "de"
+    },
+    {
+      "id": "it",
+      "name": "Italian",
+      "code": "it"
+    },
+    {
+      "id": "pt",
+      "name": "Portuguese",
+      "code": "pt"
+    },
+    {
+      "id": "zh",
+      "name": "Chinese",
+      "code": "zh"
+    },
+    {
+      "id": "ja",
+      "name": "Japanese",
+      "code": "ja"
+    },
+    {
+      "id": "ko",
+      "name": "Korean",
+      "code": "ko"
+    }
   ],
   "voices": [
-    { "id": "alloy", "name": "Alloy", "tag": "Premium", "language": "en" },
-    { "id": "echo", "name": "Echo", "tag": "Standard", "language": "en" },
-    { "id": "fable", "name": "Fable", "tag": "Premium", "language": "en" },
-    { "id": "onyx", "name": "Onyx", "tag": "Standard", "language": "en" },
-    { "id": "nova", "name": "Nova", "tag": "Premium", "language": "en" },
-    { "id": "shimmer", "name": "Shimmer", "tag": "Standard", "language": "en" }
+    {
+      "id": "alloy",
+      "name": "Alloy",
+      "tag": "Premium",
+      "language": "en"
+    },
+    {
+      "id": "echo",
+      "name": "Echo",
+      "tag": "Standard",
+      "language": "en"
+    },
+    {
+      "id": "fable",
+      "name": "Fable",
+      "tag": "Premium",
+      "language": "en"
+    },
+    {
+      "id": "onyx",
+      "name": "Onyx",
+      "tag": "Standard",
+      "language": "en"
+    },
+    {
+      "id": "nova",
+      "name": "Nova",
+      "tag": "Premium",
+      "language": "en"
+    },
+    {
+      "id": "shimmer",
+      "name": "Shimmer",
+      "tag": "Standard",
+      "language": "en"
+    }
   ],
   "prompts": [
-    { "id": "default", "name": "Default Prompt", "description": "General-purpose prompt" },
-    { "id": "sales", "name": "Sales Prompt", "description": "Optimized for sales" },
-    { "id": "support", "name": "Support Prompt", "description": "Optimized for support" },
-    { "id": "custom", "name": "Custom Prompt", "description": "Build your own" }
+    {
+      "id": "default",
+      "name": "Default Prompt",
+      "description": "General-purpose prompt"
+    },
+    {
+      "id": "sales",
+      "name": "Sales Prompt",
+      "description": "Optimized for sales"
+    },
+    {
+      "id": "support",
+      "name": "Support Prompt",
+      "description": "Optimized for support"
+    },
+    {
+      "id": "custom",
+      "name": "Custom Prompt",
+      "description": "Build your own"
+    }
   ],
   "models": [
-    { "id": "pro", "name": "Pro", "description": "Highest quality, lowest latency" },
-    { "id": "standard", "name": "Standard", "description": "Balanced quality and cost" },
-    { "id": "flex", "name": "Flex", "description": "Cost-effective for high volume" }
+    {
+      "id": "pro",
+      "name": "Pro",
+      "description": "Highest quality, lowest latency"
+    },
+    {
+      "id": "standard",
+      "name": "Standard",
+      "description": "Balanced quality and cost"
+    },
+    {
+      "id": "flex",
+      "name": "Flex",
+      "description": "Cost-effective for high volume"
+    }
   ],
-  "agents": [],
-  "attachments": []
+  "agents": [
+    {
+      "name": "Lara Wilkins",
+      "description": "Minima minim ut temp",
+      "callType": "outbound",
+      "language": "ar",
+      "voice": "echo",
+      "prompt": "sales",
+      "model": "standard",
+      "latency": 0.4,
+      "speed": 100,
+      "callScript": "dfsdf",
+      "serviceDescription": "fvfv",
+      "attachments": [
+        2
+      ],
+      "tools": {
+        "allowHangUp": false,
+        "allowCallback": false,
+        "liveTransfer": false
+      },
+      "apiId": "api",
+      "id": 1
+    },
+    {
+      "name": "Iona Caldwell",
+      "description": "Mollitia dolor delen",
+      "callType": "outbound",
+      "language": "fr",
+      "voice": "echo",
+      "prompt": "sales",
+      "model": "standard",
+      "latency": 0.7,
+      "speed": 98,
+      "callScript": "test",
+      "serviceDescription": "test2",
+      "attachments": [
+        3
+      ],
+      "tools": {
+        "allowHangUp": false,
+        "allowCallback": false,
+        "liveTransfer": false
+      },
+      "apiId": "api",
+      "id": 2
+    },
+    {
+      "name": "Jackson Cooper",
+      "description": "Modi elit nihil ame",
+      "callType": "outbound",
+      "language": "fr",
+      "voice": "echo",
+      "prompt": "sales",
+      "model": "standard",
+      "latency": 0.8,
+      "speed": 95,
+      "callScript": "Magna soluta quis esse odio in qui illum vitae labore facere esse aut cum impedit",
+      "serviceDescription": "Quisquam consectetur ullamco provident voluptatem Voluptas reprehenderit dolor",
+      "attachments": [
+        4
+      ],
+      "tools": {
+        "allowHangUp": false,
+        "allowCallback": false,
+        "liveTransfer": false
+      },
+      "apiId": "api",
+      "id": 3
+    },
+    {
+      "name": "",
+      "description": "",
+      "callType": "",
+      "language": "",
+      "voice": "",
+      "prompt": "",
+      "model": "",
+      "latency": 0.5,
+      "speed": 110,
+      "callScript": "",
+      "serviceDescription": "",
+      "attachments": [],
+      "tools": {
+        "allowHangUp": false,
+        "allowCallback": false,
+        "liveTransfer": false
+      },
+      "apiId": "api",
+      "id": 4
+    },
+    {
+      "name": "",
+      "description": "",
+      "callType": "",
+      "language": "",
+      "voice": "",
+      "prompt": "",
+      "model": "",
+      "latency": 0.5,
+      "speed": 110,
+      "callScript": "",
+      "serviceDescription": "",
+      "attachments": [],
+      "tools": {
+        "allowHangUp": false,
+        "allowCallback": false,
+        "liveTransfer": false
+      },
+      "apiId": "api",
+      "id": 5
+    },
+    {
+      "name": "",
+      "description": "",
+      "callType": "",
+      "language": "",
+      "voice": "",
+      "prompt": "",
+      "model": "",
+      "latency": 0.5,
+      "speed": 110,
+      "callScript": "",
+      "serviceDescription": "",
+      "attachments": [],
+      "tools": {
+        "allowHangUp": false,
+        "allowCallback": false,
+        "liveTransfer": false
+      },
+      "apiId": "api",
+      "id": 6
+    },
+    {
+      "name": "Michelle Walters",
+      "description": "Et elit non velit u",
+      "callType": "outbound",
+      "language": "ar",
+      "voice": "echo",
+      "prompt": "sales",
+      "model": "standard",
+      "latency": 0.4,
+      "speed": 103,
+      "callScript": "Ex quia qui ut maiores voluptatem cillum consequatur Deserunt incidunt sed nisi ullam occaecat ut pariatur Laboris in",
+      "serviceDescription": "Optio dolorum aperiam vel suscipit dolore excepteur voluptatem nulla",
+      "attachments": [
+        5
+      ],
+      "tools": {
+        "allowHangUp": false,
+        "allowCallback": false,
+        "liveTransfer": false
+      },
+      "apiId": "api",
+      "id": 7
+    },
+    {
+      "name": "Jaden Beasley",
+      "description": "Aut impedit et moll",
+      "callType": "outbound",
+      "language": "fr",
+      "voice": "echo",
+      "prompt": "sales",
+      "model": "standard",
+      "latency": 0.7,
+      "speed": 97,
+      "callScript": "Ad quis aut sint id voluptatum sit minim quia quis facilis",
+      "serviceDescription": "Eius ad necessitatibus voluptatem rerum veniam minim",
+      "attachments": [
+        6
+      ],
+      "tools": {
+        "allowHangUp": false,
+        "allowCallback": false,
+        "liveTransfer": false
+      },
+      "apiId": "api",
+      "id": 8
+    },
+    {
+      "name": "Nomlanga Cortez",
+      "description": "Voluptatem atque sit",
+      "callType": "outbound",
+      "language": "ar",
+      "voice": "fable",
+      "prompt": "sales",
+      "model": "standard",
+      "latency": 0.6,
+      "speed": 103,
+      "callScript": "Voluptate dolore cupiditate et voluptatem Omnis dolorum illo optio et sequi nihil voluptas praesentium proident ducimus provident",
+      "serviceDescription": "Inventore reprehenderit incidunt eum dolorum deleniti sint fugiat corrupti aperiam incidunt mollitia voluptas officia totam",
+      "attachments": [
+        7
+      ],
+      "tools": {
+        "allowHangUp": true,
+        "allowCallback": true,
+        "liveTransfer": false
+      },
+      "apiId": "api",
+      "id": 9
+    },
+    {
+      "name": "Test Moaz 2",
+      "description": "Sint velit iusto ut ",
+      "callType": "outbound",
+      "language": "es",
+      "voice": "echo",
+      "prompt": "sales",
+      "model": "standard",
+      "latency": 0.5,
+      "speed": 110,
+      "callScript": "Dicta voluptatem rerum qui reprehenderit et",
+      "serviceDescription": "Iure nulla modi delectus eaque nihil minim eum unde velit deleniti sit aliquid autem nulla dolor voluptate vel vel in",
+      "attachments": [
+        8
+      ],
+      "tools": {
+        "allowHangUp": true,
+        "allowCallback": true,
+        "liveTransfer": false
+      },
+      "id": 10
+    },
+    {
+      "name": "Paki Mullen",
+      "description": "Magna tempore velit",
+      "callType": "outbound",
+      "language": "es",
+      "voice": "echo",
+      "prompt": "sales",
+      "model": "standard",
+      "latency": 0.7,
+      "speed": 98,
+      "callScript": "Aut et perferendis porro dolore aut aliquid pariatur Iste corporis labore consectetur et do nulla",
+      "serviceDescription": "Excepturi est cupidatat repellendus Harum consequat Aute",
+      "attachments": [
+        10
+      ],
+      "tools": {
+        "allowHangUp": true,
+        "allowCallback": false,
+        "liveTransfer": false
+      },
+      "id": 11
+    },
+    {
+      "name": "",
+      "description": "",
+      "callType": "",
+      "language": "",
+      "voice": "",
+      "prompt": "",
+      "model": "",
+      "latency": 0.5,
+      "speed": 110,
+      "callScript": "",
+      "serviceDescription": "",
+      "attachments": [],
+      "tools": {
+        "allowHangUp": false,
+        "allowCallback": false,
+        "liveTransfer": false
+      },
+      "id": 12
+    },
+    {
+      "name": "Lilah Kramer",
+      "description": "Pariatur Et exercit",
+      "callType": "outbound",
+      "language": "fr",
+      "voice": "echo",
+      "prompt": "sales",
+      "model": "standard",
+      "latency": 0.5,
+      "speed": 100,
+      "callScript": "Ut sint fugit elit aute in aut culpa voluptate exercitation blanditiis id laudantium dolorem vero dolorum",
+      "serviceDescription": "Fugit voluptatem omnis itaque quas in suscipit quidem veritatis enim iste dolor ullamco praesentium cumque",
+      "attachments": [
+        12
+      ],
+      "tools": {
+        "allowHangUp": true,
+        "allowCallback": true,
+        "liveTransfer": false
+      },
+      "id": 13
+    }
+  ],
+  "attachments": [
+    {
+      "key": "d0c59cf5-38dc-4a36-94c6-8f88b7940247",
+      "fileName": "Moaz Karem Mostafa (1).pdf",
+      "fileSize": 254576,
+      "mimeType": "application/pdf",
+      "id": 1
+    },
+    {
+      "key": "f0fdf048-c9a9-4909-9180-a8f60a2ac7b8",
+      "fileName": "Moaz Karem Mostafa (1).pdf",
+      "fileSize": 254576,
+      "mimeType": "application/pdf",
+      "id": 2
+    },
+    {
+      "key": "0cb68f13-bd3f-4deb-9d28-c0621bc3b542",
+      "fileName": "Moaz Karem Mostafa (1).pdf",
+      "fileSize": 254576,
+      "mimeType": "application/pdf",
+      "id": 3
+    },
+    {
+      "key": "2774a8a6-9cc9-4e9b-9c5e-e792d1e662ad",
+      "fileName": "Moaz Karem Mostafa (1).pdf",
+      "fileSize": 254576,
+      "mimeType": "application/pdf",
+      "id": 4
+    },
+    {
+      "key": "785b817e-5ae1-4dde-94c6-365a1e531a35",
+      "fileName": "Moaz Karem Mostafa (1).pdf",
+      "fileSize": 254576,
+      "mimeType": "application/pdf",
+      "id": 5
+    },
+    {
+      "key": "44f0ea03-3517-4664-8e75-9ab1a1b37515",
+      "fileName": "Moaz Karem Mostafa (1).pdf",
+      "fileSize": 254576,
+      "mimeType": "application/pdf",
+      "id": 6
+    },
+    {
+      "key": "4e2cfdae-20a3-420b-ae16-0ee5ed313153",
+      "fileName": "Moaz Karem Mostafa (1).pdf",
+      "fileSize": 254576,
+      "mimeType": "application/pdf",
+      "id": 7
+    },
+    {
+      "key": "0db7ec81-e337-49bb-9876-68c404d21685",
+      "fileName": "Moaz Karem Mostafa (1).pdf",
+      "fileSize": 254576,
+      "mimeType": "application/pdf",
+      "id": 8
+    },
+    {
+      "key": "e10bac23-4e29-499c-9a1a-5114f1ad4557",
+      "fileName": "Moaz Karem Mostafa (1).pdf",
+      "fileSize": 254576,
+      "mimeType": "application/pdf",
+      "id": 9
+    },
+    {
+      "key": "c7f4517b-8899-4e7f-9efc-641e5ace5a8a",
+      "fileName": "Moaz Karem Mostafa (1).pdf",
+      "fileSize": 254576,
+      "mimeType": "application/pdf",
+      "id": 10
+    },
+    {
+      "key": "e249648b-cd35-4d05-a4e5-428bba482650",
+      "fileName": "Moaz Karem Mostafa (1).pdf",
+      "fileSize": 254576,
+      "mimeType": "application/pdf",
+      "id": 11
+    },
+    {
+      "key": "473d7a2a-9abf-43b7-b620-fd75fa7d5ec2",
+      "fileName": "Moaz Karem Mostafa (1).pdf",
+      "fileSize": 254576,
+      "mimeType": "application/pdf",
+      "id": 12
+    }
+  ]
 }
