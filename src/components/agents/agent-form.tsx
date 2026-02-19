@@ -39,7 +39,6 @@ import toast from "react-hot-toast";
 import { AgentFormInitialData } from "@/types/agent";
 
 interface AgentFormProps {
-  mode: "create" | "edit";
   initialData?: AgentFormInitialData;
 }
 

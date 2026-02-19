@@ -141,14 +141,31 @@
       "speed": 100,
       "callScript": "dfsdf",
       "serviceDescription": "fvfv",
-      "attachments": [2],
+      "attachments": [
+        2
+      ],
       "tools": {
         "allowHangUp": false,
         "allowCallback": false,
         "liveTransfer": false
       },
-
       "id": 1
+    },
+    {
+      "name": "Candace Nguyeeeee",
+      "description": "Voluptatem pariatur",
+      "callType": "outbound",
+      "language": "ar",
+      "voice": "echo",
+      "prompt": "sales",
+      "model": "flex",
+      "latency": 0.5,
+      "speed": 110,
+      "callScript": "",
+      "serviceDescription": "",
+      "attachments": [],
+      "tools": {},
+      "id": 2
     }
   ],
   "attachments": []
