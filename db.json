@@ -141,154 +141,15 @@
       "speed": 100,
       "callScript": "dfsdf",
       "serviceDescription": "fvfv",
-      "attachments": [
-        2
-      ],
+      "attachments": [2],
       "tools": {
         "allowHangUp": false,
         "allowCallback": false,
         "liveTransfer": false
       },
-      "apiId": "api",
+
       "id": 1
-    },
-    {
-      "name": "Kay Perkinsdfdsf",
-      "description": "Quas ab incidunt cu",
-      "callType": "inbound",
-      "language": "fr",
-      "voice": "fable",
-      "prompt": "support",
-      "model": "standard",
-      "latency": 0.4,
-      "speed": 100,
-      "callScript": "Harum quod labore est sunt in neque consequatur Magni culpa in velit eu et esse omnis corporis sint blanditiis",
-      "serviceDescription": "Magnam dolore mollitia illum in optio anim qui",
-      "attachments": [
-        1
-      ],
-      "tools": {
-        "allowHangUp": true,
-        "allowCallback": true,
-        "liveTransfer": true
-      },
-      "id": 2
-    },
-    {
-      "name": "Summer Fleming",
-      "description": "Repudiandae voluptat",
-      "callType": "inbound",
-      "language": "ar",
-      "voice": "echo",
-      "prompt": "support",
-      "model": "standard",
-      "latency": 0.5,
-      "speed": 99,
-      "callScript": "At sed labore nisi eligendi vel saepe nostrum aute est repellendus Incididunt",
-      "serviceDescription": "Nam adipisicing suscipit praesentium est in duis dicta qui placeat ullam quisquam ut reprehenderit sapiente laborum",
-      "attachments": [
-        2
-      ],
-      "tools": {
-        "allowHangUp": true,
-        "allowCallback": true,
-        "liveTransfer": false
-      },
-      "id": 3
-    },
-    {
-      "name": "Hyacinth Sherman",
-      "description": "Neque tempor illum ",
-      "callType": "outbound",
-      "language": "fr",
-      "voice": "echo",
-      "prompt": "sales",
-      "model": "standard",
-      "latency": 0.5,
-      "speed": 96,
-      "callScript": "Sunt alias rerum harum porro sit voluptas in deserunt omnis irure qui dicta proident voluptatibus accusamus dolore",
-      "serviceDescription": "Quos aspernatur ut eum ullam dolore nihil aut",
-      "attachments": [
-        3
-      ],
-      "tools": {
-        "allowHangUp": true,
-        "allowCallback": true,
-        "liveTransfer": true
-      },
-      "id": 4
-    },
-    {
-      "name": "Colt Sears",
-      "description": "Dolor quas voluptate",
-      "callType": "outbound",
-      "language": "ar",
-      "voice": "echo",
-      "prompt": "sales",
-      "model": "flex",
-      "latency": 0.5,
-      "speed": 100,
-      "callScript": "Impedit veniam veniam delectus saepe non enim quae",
-      "serviceDescription": "Explicabo Rerum perferendis et eu",
-      "attachments": [
-        4
-      ],
-      "tools": {
-        "allowHangUp": true,
-        "allowCallback": false,
-        "liveTransfer": true
-      },
-      "id": 5
-    },
-    {
-      "name": "Jared Bolton",
-      "description": "Est distinctio Est",
-      "callType": "outbound",
-      "language": "fr",
-      "voice": "echo",
-      "prompt": "support",
-      "model": "standard",
-      "latency": 0.5,
-      "speed": 110,
-      "callScript": "",
-      "serviceDescription": "",
-      "attachments": [],
-      "tools": {
-        "allowHangUp": true,
-        "allowCallback": true,
-        "liveTransfer": false
-      },
-      "id": 6
     }
   ],
-  "attachments": [
-    {
-      "key": "fc27923d-ed10-4c9f-98a7-f80a94bd57f5",
-      "fileName": "Moaz Karem Mostafa (1).pdf",
-      "fileSize": 254576,
-      "mimeType": "application/pdf",
-      "id": 1
-    },
-    {
-      "key": "3bbca2a8-7304-4106-9253-5631c025c236",
-      "fileName": "Moaz Karem Mostafa (1).pdf",
-      "fileSize": 254576,
-      "mimeType": "application/pdf",
-      "id": 2
-    },
-    {
-      "key": "c87edaf8-16ef-4c85-a475-bc50c919108f",
-      "fileName": "Moaz Karem Mostafa (1).pdf",
-      "fileSize": 254576,
-      "mimeType": "application/pdf",
-      "id": 3
-    },
-    {
-      "key": "348e1ac5-ce39-4bf5-ac6f-f37a4238de41",
-      "fileName": "Moaz Karem Mostafa (1).pdf",
-      "fileSize": 254576,
-      "mimeType": "application/pdf",
-      "id": 4
-    }
-  ]
+  "attachments": []
 }

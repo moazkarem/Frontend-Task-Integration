@@ -96,16 +96,26 @@ export function AgentForm({ initialData }: AgentFormProps) {
   const [testGender, setTestGender] = useState("");
   const [testPhone, setTestPhone] = useState("");
 
-  const basicSettingsMissing =
-    [agentName, description, callType, language, voice, prompt, model].filter(
-      (v) => !v
-    ).length > 0;
+  const basicSettingsMissingCount = [
+    agentName,
+    description,
+    callType,
+    language,
+    voice,
+    prompt,
+    model,
+  ].filter((v) => !v).length;
 
   const heading = agentId ? "Edit Agent" : "Create Agent";
   const saveLabel = agentId ? "Update Agent" : "Save Agent";
 
   const startTestCall = async () => {
     let currentAgentId = agentId;
+
+    if (!testPhone) {
+      toast.error("Please enter a phone number before starting the test call");
+      return;
+    }
 
     if (!currentAgentId) {
       const saved = await saveAgent();
@@ -161,7 +171,7 @@ export function AgentForm({ initialData }: AgentFormProps) {
           <CollapsibleSection
             title="Basic Settings"
             description="Add some information about your agent to get started."
-            badge={basicSettingsMissing ? 1 : 0}
+            badge={basicSettingsMissingCount}
             defaultOpen
           >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
