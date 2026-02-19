@@ -18,6 +18,16 @@ import {
   Voice,
 } from "@/types/agent";
 
+const ACCEPTED_TYPES = [
+  ".pdf",
+  ".doc",
+  ".docx",
+  ".txt",
+  ".csv",
+  ".xlsx",
+  ".xls",
+];
+
 export function useAgentFormLogic(initialData?: AgentFormInitialData) {
   const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -39,9 +49,15 @@ export function useAgentFormLogic(initialData?: AgentFormInitialData) {
   const [serviceDescription, setServiceDescription] = useState(
     initialData?.serviceDescription ?? ""
   );
-  const [allowHangUp, setAllowHangUp] = useState(false);
-  const [allowCallback, setAllowCallback] = useState(false);
-  const [liveTransfer, setLiveTransfer] = useState(false);
+  const [allowHangUp, setAllowHangUp] = useState(
+    initialData?.tools?.allowHangUp
+  );
+  const [allowCallback, setAllowCallback] = useState(
+    initialData?.tools?.allowCallback
+  );
+  const [liveTransfer, setLiveTransfer] = useState(
+    initialData?.tools?.liveTransfer
+  );
 
   // Reference data
   const [languagesList, setLanguagesList] = useState<Language[]>([]);
@@ -77,59 +93,53 @@ export function useAgentFormLogic(initialData?: AgentFormInitialData) {
     return Object.keys(newErrors).length === 0;
   };
 
-  const ACCEPTED_TYPES = [
-    ".pdf",
-    ".doc",
-    ".docx",
-    ".txt",
-    ".csv",
-    ".xlsx",
-    ".xls",
-  ];
+  const uploadFileToServer = useCallback(
+    async (file: File) => {
+      try {
+        const res1 = await fetch(`${BASE_URL}/attachments/upload-url`, {
+          method: "POST",
+        });
+        if (!res1.ok) throw new Error("Failed to get signed URL");
+        const { key, signedUrl } = await res1.json();
 
-  const uploadFileToServer = async (file: File) => {
-    try {
-      const res1 = await fetch(`${BASE_URL}/attachments/upload-url`, {
-        method: "POST",
-      });
-      if (!res1.ok) throw new Error("Failed to get signed URL");
-      const { key, signedUrl } = await res1.json();
+        const res2 = await fetch(signedUrl, {
+          method: "PUT",
+          headers: { "Content-Type": "application/octet-stream" },
+          body: file,
+        });
+        if (!res2.ok) throw new Error("Failed to upload file");
 
-      const res2 = await fetch(signedUrl, {
-        method: "PUT",
-        headers: { "Content-Type": "application/octet-stream" },
-        body: file,
-      });
-      if (!res2.ok) throw new Error("Failed to upload file");
+        const res3 = await fetch(`${BASE_URL}/attachments`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            key,
+            fileName: file.name,
+            fileSize: file.size,
+            mimeType: file.type,
+          }),
+        });
+        if (!res3.ok) throw new Error("Failed to register file");
 
-      const res3 = await fetch(`${BASE_URL}/attachments`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          key,
-          fileName: file.name,
-          fileSize: file.size,
-          mimeType: file.type,
-        }),
-      });
-      if (!res3.ok) throw new Error("Failed to register file");
+        const registeredFile = await res3.json();
+        return registeredFile;
+      } catch (error: unknown) {
+        console.error(error);
 
-      const registeredFile = await res3.json();
-      return registeredFile;
-    } catch (error: unknown) {
-      console.error(error);
-
-      if (error instanceof Error) {
-        toast.error(error.message);
-      } else {
-        toast.error("File Upload failed");
+        if (error instanceof Error) {
+          toast.error(error.message);
+        } else {
+          toast.error("File Upload failed");
+        }
       }
-    }
-  };
+    },
+    [BASE_URL]
+  );
 
   const handleFiles = useCallback(
     async (files: FileList | null) => {
       if (!files) return;
+
       for (let i = 0; i < files.length; i++) {
         const file = files[i];
         const ext = "." + file.name.split(".").pop()?.toLowerCase();
@@ -141,6 +151,7 @@ export function useAgentFormLogic(initialData?: AgentFormInitialData) {
         ]);
 
         const registered = await uploadFileToServer(file);
+
         if (registered) {
           setUploadedFiles((prev) =>
             prev.map((f) =>
@@ -152,7 +163,7 @@ export function useAgentFormLogic(initialData?: AgentFormInitialData) {
         }
       }
     },
-    [ACCEPTED_TYPES]
+    [uploadFileToServer]
   );
 
   const removeFile = (index: number) =>
@@ -199,6 +210,7 @@ export function useAgentFormLogic(initialData?: AgentFormInitialData) {
       toast.error("Please fill all required fields");
       return;
     }
+
     try {
       const payload = {
         name: agentName,
@@ -220,6 +232,7 @@ export function useAgentFormLogic(initialData?: AgentFormInitialData) {
       const url = agentId
         ? `${BASE_URL}/agents/${agentId}`
         : `${BASE_URL}/agents`;
+
       const res = await fetch(url, {
         method,
         headers: { "Content-Type": "application/json" },
@@ -227,8 +240,17 @@ export function useAgentFormLogic(initialData?: AgentFormInitialData) {
       });
 
       if (!res.ok) {
-        const err = await res.json();
-        throw new Error(err.message || "Failed to save agent");
+        let errorMessage = "Failed to save agent";
+
+        try {
+          const err = await res.json();
+          errorMessage = err.message || errorMessage;
+        } catch {
+          const text = await res.text();
+          if (text) errorMessage = text;
+        }
+
+        throw new Error(errorMessage);
       }
 
       const data = await res.json();
@@ -241,7 +263,7 @@ export function useAgentFormLogic(initialData?: AgentFormInitialData) {
       if (error instanceof Error) {
         toast.error(error.message);
       } else {
-        toast.error("Some Thing Went Wrong");
+        toast.error("Something went wrong");
       }
     }
   };

@@ -97,30 +97,39 @@ export function AgentForm({ initialData }: AgentFormProps) {
   const [testPhone, setTestPhone] = useState("");
 
   const basicSettingsMissing =
-    [agentName, callType, language, voice, prompt, model].filter((v) => !v)
-      .length > 0;
+    [agentName, description, callType, language, voice, prompt, model].filter(
+      (v) => !v
+    ).length > 0;
 
   const heading = agentId ? "Edit Agent" : "Create Agent";
   const saveLabel = agentId ? "Update Agent" : "Save Agent";
 
   const startTestCall = async () => {
-    if (!agentId) {
+    let currentAgentId = agentId;
+
+    if (!currentAgentId) {
       const saved = await saveAgent();
       if (!saved) return;
+
+      currentAgentId = saved.id;
     }
 
     try {
       const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
-      const res = await fetch(`${BASE_URL}/agents/${agentId}/test-call`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          firstName: testFirstName,
-          lastName: testLastName,
-          gender: testGender,
-          phoneNumber: testPhone,
-        }),
-      });
+
+      const res = await fetch(
+        `${BASE_URL}/agents/${currentAgentId}/test-call`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            firstName: testFirstName,
+            lastName: testLastName,
+            gender: testGender,
+            phoneNumber: testPhone,
+          }),
+        }
+      );
 
       if (!res.ok) {
         const errorData = await res.json();

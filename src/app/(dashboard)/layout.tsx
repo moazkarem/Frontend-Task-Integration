@@ -30,7 +30,7 @@ export default function DashboardLayout({
           position="top-right"
           reverseOrder={false}
           toastOptions={{
-            duration: 1000,
+            duration: 2000,
           }}
         />
         {children}

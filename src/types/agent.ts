@@ -28,7 +28,6 @@ export interface Agent {
   name: string;
 }
 
-
 export interface UploadedFile {
   name: string;
   size: number;
@@ -50,4 +49,9 @@ export interface AgentFormInitialData {
   callScript?: string;
   serviceDescription?: string;
   id?: string;
+  tools?: {
+    allowHangUp?: boolean;
+    allowCallback?: boolean;
+    liveTransfer?: boolean;
+  };
 }
